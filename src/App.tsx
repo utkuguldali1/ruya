@@ -5,6 +5,7 @@ import Write from './views/Write'
 import Week from './views/Week'
 import DreamView from './views/DreamView'
 import Settings from './views/Settings'
+import Signs from './views/Signs'
 
 export default function App() {
   const route = useRoute()
@@ -20,6 +21,9 @@ export default function App() {
       break
     case 'dream':
       screen = <DreamView key={route.id} id={route.id} />
+      break
+    case 'signs':
+      screen = <Signs key={route.tag ?? ''} tag={route.tag} />
       break
     case 'settings':
       screen = <Settings />

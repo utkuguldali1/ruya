@@ -570,3 +570,41 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Rüya işaretleri ve arama ---------- */
+
+.home-actions { display: flex; gap: 2px; margin-right: -10px; }
+.center-text { text-align: center; margin-top: 0; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.list-date { margin: 0 0 6px 4px; }
+.hint { font-size: 15px; padding: 8px 4px; }
+.search {
+  width: 100%;
+  padding: 12px 16px;
+  margin: 4px 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.search:focus { border-color: var(--accent); }
+.sign-list { list-style: none; margin: 0; padding: 0; }
+.sign-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) 2fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 4px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.sign-name { font-family: var(--serif); font-size: 18px; }
+.sign-bar { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.sign-bar span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.sign-count { font-size: 14px; color: var(--ink-soft); white-space: nowrap; }
+.sign-lucid { color: var(--lucid); }

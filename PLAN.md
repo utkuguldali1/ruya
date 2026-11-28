@@ -35,7 +35,7 @@ Her aşama sonunda: build + test, commit, push. "Model" sütunu o aşama için �
 | 3 | Haftalık takvim: pazartesi başlayan hafta, önceki/sonraki hafta, ana ekranda haftalık şerit | Sonnet | ✓ bitti |
 | 4 | Yedekleme: JSON dışa aktar (iPhone paylaşım menüsü), içe aktar (çoğaltmadan birleştirir) | Sonnet | ✓ bitti |
 | 5 | Yayın + ilk iPhone testi: GitHub Pages (veya Cloudflare Pages), Ana Ekrana Ekle, dikte/klavye/çentik kontrolü | Sonnet | hesap kararı bekliyor |
-| 6 | Rüya işaretleri: etiket listesi ve sayıları, etikete göre rüyalar, arama | Sonnet | sırada |
+| 6 | Rüya işaretleri: etiket listesi ve sayıları, etikete göre rüyalar, arama | Sonnet | ✓ bitti |
 | 7 | Atmosfer cilası: liminal/bulut görsel dili, tipografi, geçişler, simge, açık/koyu tema ince ayarı | **Opus** | bekliyor |
 | 8 | Bildirimler: günde 6 gerçeklik testi + sabah hatırlatma. iOS web push (ücretsiz Cloudflare Worker) ile iOS Kısayollar karşılaştırması, iPhone'da deneme | **Opus** | bekliyor |
 

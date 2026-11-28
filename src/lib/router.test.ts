@@ -8,6 +8,7 @@ describe('yönlendirme', () => {
     expect(parseHash('#/duzenle/abc')).toEqual({ name: 'write', voice: false, id: 'abc' })
     expect(parseHash('#/hafta/2026-11-23')).toEqual({ name: 'week', anchor: '2026-11-23' })
     expect(parseHash('#/ruya')).toEqual({ name: 'home' })
+    expect(parseHash('#/isaretler/u%C3%A7mak')).toEqual({ name: 'signs', tag: 'uçmak' })
     expect(parseHash('#/bilinmeyen')).toEqual({ name: 'home' })
   })
 })
