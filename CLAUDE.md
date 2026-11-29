@@ -31,6 +31,7 @@ Kişisel rüya kayıt ve lucid rüya eğitimi uygulaması. Tek kullanıcı (ben)
 - `npm test` — Vitest testleri (IndexedDB testlerde fake-indexeddb ile taklit edilir)
 - `npm run preview` — derlenmiş sürümü yerelde aç
 - `node scripts/make-icons.mjs` — uygulama simgelerini yeniden üret
+- `npm run deploy` — test + derleme, sonucu `gh-pages` dalına ekler (GitHub Pages: https://utkuguldali1.github.io/ruya/)
 
 ## Mimari
 - `src/lib/db.ts` Dexie şeması ve kayıt işlemleri; `dates.ts` hafta/tarih (pazartesi başlar, "YYYY-MM-DD" metin); `backup.ts` JSON yedek; `router.ts` basit # yönlendirme; `signs.ts` rüya işaretleri ve arama; `speech.ts` Web Speech API; `draft.ts` taslak (localStorage); `keyboard.ts` iOS klavye açma hilesi.
