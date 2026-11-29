@@ -34,7 +34,7 @@ export default function App() {
 
   return (
     <>
-      <Sky />
+      <Sky door={route.name === 'home'} />
       <main className="screen" key={route.name}>
         {screen}
       </main>

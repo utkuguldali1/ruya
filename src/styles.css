@@ -4,53 +4,74 @@
    ========================================================= */
 
 :root {
-  --sky-top: #cfd6ee;
-  --sky-mid: #ecdcea;
-  --sky-low: #f8e8de;
-  --glow: rgba(255, 236, 214, 0.9);
-  --cloud: rgba(255, 255, 255, 0.85);
-  --haze: rgba(255, 250, 252, 0.35);
+  /* Açık tema: şafakta bulutların üstü. Gökyüzü yukarıda soluk mavi, ufukta gül ve şeftali. */
+  --sky-top: #b7c4e4;
+  --sky-mid: #e3d3e6;
+  --sky-low: #f0cbc0;
+  --sun: rgba(255, 222, 186, 0.95);
+  --sun-y: 58%;
+  --stars: 0;
+  --cloud-base-c: #f6f0f6;
+  --cloud-light-c: #fff4ea;
+  --cloud-far-light-c: #f7e6e2;
+  --far-opacity: 0.75;
+  --mist: rgba(250, 240, 244, 0.55);
+  --door: rgba(255, 255, 255, 0.85);
+  --door-light: rgba(255, 214, 160, 0.95);
+  --grain: 0.07;
 
-  --ink: #2b2f45;
-  --ink-soft: #5d6283;
-  --ink-faint: #8e92ad;
-  --surface: rgba(255, 255, 255, 0.55);
+  --ink: #2a2d44;
+  --ink-soft: #565b7c;
+  --ink-faint: #858aa8;
+  --surface: rgba(255, 255, 255, 0.5);
   --surface-strong: rgba(255, 255, 255, 0.78);
-  --line: rgba(60, 66, 110, 0.12);
-  --accent: #7b6fc4;
+  --line: rgba(60, 66, 110, 0.13);
+  --accent: #7468bd;
   --accent-ink: #ffffff;
-  --lucid: #c58b3a;
-  --danger: #b4505a;
-  --ok: #4f8a6e;
+  --lucid: #b97f2e;
+  --danger: #b04c57;
+  --ok: #3f7d60;
+  --shadow: 0 18px 50px rgba(92, 78, 140, 0.18);
 
   --radius: 22px;
   --space: 20px;
   --serif: ui-serif, 'New York', 'Iowan Old Style', Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
 
   color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --sky-top: #141a2e;
-    --sky-mid: #262a4a;
-    --sky-low: #463f62;
-    --glow: rgba(255, 232, 196, 0.22);
-    --cloud: rgba(196, 192, 230, 0.16);
-    --haze: rgba(40, 42, 70, 0.3);
+    /* Koyu tema: ay ışığında bulut denizi. */
+    --sky-top: #0c1124;
+    --sky-mid: #191d3b;
+    --sky-low: #2c2c52;
+    --sun: rgba(196, 204, 255, 0.28);
+    --sun-y: 22%;
+    --stars: 0.85;
+    --cloud-base-c: #8d92c4;
+    --cloud-light-c: #dfe4fb;
+    --cloud-far-light-c: #b4b9e0;
+    --far-opacity: 0.55;
+    --mist: rgba(28, 30, 60, 0.5);
+    --door: rgba(200, 205, 240, 0.28);
+    --door-light: rgba(255, 220, 170, 0.75);
+    --grain: 0.09;
 
     --ink: #ecebf6;
-    --ink-soft: #b4b3cf;
-    --ink-faint: #7f7fa0;
-    --surface: rgba(255, 255, 255, 0.07);
+    --ink-soft: #b2b2ce;
+    --ink-faint: #7c7d9e;
+    --surface: rgba(20, 22, 48, 0.42);
     --surface-strong: rgba(255, 255, 255, 0.12);
-    --line: rgba(255, 255, 255, 0.1);
+    --line: rgba(255, 255, 255, 0.11);
     --accent: #a99cf0;
-    --accent-ink: #191c30;
+    --accent-ink: #171a2e;
     --lucid: #e7b56b;
-    --danger: #e08a92;
+    --danger: #e58d96;
     --ok: #8fcfae;
+    --shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
   }
 }
 
@@ -59,11 +80,14 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Arka plan rengi sadece html'de: body'ye verilirse gökyüzü sahnesinin üstünü örter. */
+html {
+  background: var(--sky-top);
+}
 html,
 body {
   margin: 0;
   min-height: 100%;
-  background: var(--sky-top);
   color: var(--ink);
   font-family: var(--sans);
   font-size: 17px;
@@ -84,6 +108,10 @@ button:disabled {
   opacity: 0.4;
   cursor: default;
 }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 
 /* iPhone, 16px'ten küçük yazı alanlarında sayfayı yakınlaştırır; bunu engelle. */
 input,
@@ -93,43 +121,101 @@ textarea {
   color: inherit;
 }
 
-/* ---------- Gökyüzü arka planı ---------- */
+/* ---------- Gökyüzü sahnesi ---------- */
 
 .sky {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-low) 100%);
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-low) 78%);
 }
-.sky-glow {
+/* Güneş (açık) ya da ay (koyu) ışığı */
+.sky-light {
   position: absolute;
   left: 50%;
-  top: 18%;
-  width: 120vmax;
-  height: 120vmax;
+  top: var(--sun-y);
+  width: 150vmax;
+  height: 150vmax;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, var(--glow) 0%, transparent 45%);
+  background: radial-gradient(circle, var(--sun) 0%, transparent 32%);
 }
-.cloud {
-  position: absolute;
-  border-radius: 50%;
-  background: var(--cloud);
-  filter: blur(28px);
-  animation: drift 60s ease-in-out infinite alternate;
-}
-.c1 { width: 70vw; height: 22vw; bottom: 6%; left: -15%; }
-.c2 { width: 80vw; height: 26vw; bottom: -4%; right: -25%; animation-duration: 75s; animation-delay: -20s; }
-.c3 { width: 55vw; height: 16vw; bottom: 22%; right: -10%; opacity: 0.6; animation-duration: 90s; }
-.c4 { width: 60vw; height: 14vw; top: 30%; left: -30%; opacity: 0.35; animation-duration: 110s; animation-delay: -40s; }
-.haze {
+.stars {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, var(--haze), transparent 40%);
+  width: 100%;
+  height: 100%;
+  fill: #fff;
+  opacity: var(--stars);
 }
+.clouds {
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  height: 100%;
+  bottom: 0;
+  will-change: transform;
+}
+.clouds-far {
+  opacity: var(--far-opacity);
+  animation: drift 140s ease-in-out infinite alternate;
+}
+.clouds-near {
+  animation: drift 90s ease-in-out infinite alternate-reverse;
+}
+.cloud-base { flood-color: var(--cloud-base-c); }
+.cloud-light { lighting-color: var(--cloud-light-c); }
+.cloud-light-far { lighting-color: var(--cloud-far-light-c); }
 @keyframes drift {
-  from { transform: translateX(-4vw); }
-  to { transform: translateX(6vw); }
+  from { transform: translate3d(-6%, 0, 0); }
+  to { transform: translate3d(6%, 0, 0); }
+}
+
+/* Uzaktaki kapı: bulutların üstünde tek başına duran, içinden ışık sızan bir eşik */
+.door {
+  position: absolute;
+  left: 50%;
+  top: 80%;
+  transform: translate(-50%, -100%);
+  opacity: 0;
+  transition: opacity 2.4s var(--ease);
+  filter: blur(0.6px);
+}
+.door.show { opacity: 1; }
+.door-frame {
+  position: relative;
+  width: 26px;
+  height: 46px;
+  border-radius: 13px 13px 0 0;
+  border: 2px solid var(--door);
+  border-bottom: 0;
+}
+.door-light {
+  position: absolute;
+  inset: 3px 3px 0;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(180deg, var(--door-light), transparent 140%);
+  box-shadow: 0 0 24px 6px var(--door-light);
+  opacity: 0.8;
+  animation: door-glow 7s ease-in-out infinite;
+}
+@keyframes door-glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.9; }
+}
+.mist {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--mist) 0%, transparent 28%, transparent 60%, var(--mist) 100%);
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: var(--grain);
+  mix-blend-mode: overlay;
+  pointer-events: none;
 }
 
 /* ---------- Ekran iskeleti ---------- */
@@ -608,3 +694,92 @@ textarea {
 .sign-bar span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
 .sign-count { font-size: 14px; color: var(--ink-soft); white-space: nowrap; }
 .sign-lucid { color: var(--lucid); }
+
+/* ---------- Onay kutusu ---------- */
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(20, 20, 40, 0.28);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  animation: fade 0.25s ease both;
+}
+.sheet {
+  width: min(100%, 520px);
+  margin: 0 12px calc(env(safe-area-inset-bottom) + 12px);
+  padding: 22px 20px 14px;
+  border-radius: 26px;
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(30px) saturate(1.3);
+  backdrop-filter: blur(30px) saturate(1.3);
+  box-shadow: var(--shadow);
+  text-align: center;
+  animation: rise 0.35s var(--ease) both;
+}
+@media (prefers-color-scheme: dark) {
+  .sheet { background: rgba(34, 36, 68, 0.88); }
+}
+.sheet h2 { margin: 0 0 4px; font-family: var(--serif); font-weight: 500; font-size: 20px; }
+.sheet p { margin: 0 0 16px; font-size: 15px; }
+.sheet-actions { display: flex; flex-direction: column; gap: 8px; }
+.sheet-btn {
+  min-height: 50px;
+  border-radius: 16px;
+  background: var(--surface);
+  font-weight: 500;
+}
+.sheet-btn.danger { color: var(--danger); font-weight: 600; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+/* ---------- Kayıt küresi: sisin içinde parlayan bir inci/ay ---------- */
+
+.record-btn::before {
+  /* Kürenin etrafındaki yumuşak hale */
+  content: '';
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sun) 0%, transparent 62%);
+  opacity: 0.7;
+  animation: breathe 6s ease-in-out infinite;
+}
+.record-orb {
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 46%),
+    radial-gradient(circle at 70% 78%, rgba(186, 172, 240, 0.5), transparent 58%),
+    radial-gradient(circle at 50% 50%, rgba(255, 246, 240, 0.65), rgba(236, 226, 246, 0.55));
+  box-shadow:
+    var(--shadow),
+    inset 0 -14px 30px rgba(140, 120, 200, 0.18),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+@media (prefers-color-scheme: dark) {
+  .record-orb {
+    background:
+      radial-gradient(circle at 34% 28%, rgba(235, 238, 255, 0.42), rgba(255, 255, 255, 0) 48%),
+      radial-gradient(circle at 70% 78%, rgba(169, 156, 240, 0.32), transparent 60%),
+      rgba(120, 124, 180, 0.16);
+    box-shadow:
+      0 0 90px rgba(170, 176, 255, 0.2),
+      inset 0 -14px 30px rgba(0, 0, 0, 0.25),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  }
+}
+.record-btn:active .record-orb { transform: scale(0.94); }
+.record-label { letter-spacing: 0.01em; text-shadow: 0 1px 12px rgba(255, 255, 255, 0.35); }
+@media (prefers-color-scheme: dark) {
+  .record-label { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.4); }
+}
+
+/* Ekran geçişi biraz daha yumuşak */
+.screen { animation: fade-in 0.55s var(--ease) both; }

@@ -36,7 +36,7 @@ Her aşama sonunda: build + test, commit, push. "Model" sütunu o aşama için �
 | 4 | Yedekleme: JSON dışa aktar (iPhone paylaşım menüsü), içe aktar (çoğaltmadan birleştirir) | Sonnet | ✓ bitti |
 | 5 | Yayın + ilk iPhone testi: GitHub Pages (`npm run deploy`, gh-pages dalı), Ana Ekrana Ekle, dikte/klavye/çentik kontrolü | Sonnet | yayın hazır, repo public olunca açılacak |
 | 6 | Rüya işaretleri: etiket listesi ve sayıları, etikete göre rüyalar, arama | Sonnet | ✓ bitti |
-| 7 | Atmosfer cilası: liminal/bulut görsel dili, tipografi, geçişler, simge, açık/koyu tema ince ayarı | **Opus** | bekliyor |
+| 7 | Atmosfer cilası: SVG ile üretilen bulut denizi (şafak / ay ışığı), bulutların üstünde ışık sızan uzak kapı, inci küre, uygulama içi onay kutusu | **Opus** | ✓ bitti |
 | 8 | Bildirimler: günde 6 gerçeklik testi + sabah hatırlatma. iOS web push (ücretsiz Cloudflare Worker) ile iOS Kısayollar karşılaştırması, iPhone'da deneme | **Opus** | bekliyor |
 
 Neden Opus: 7. aşama tamamen zevk ve ince görsel karar işi; 8. aşama iOS'un PWA bildirim kısıtları, servis çalışanı ve sunucu tarafı (push) gibi hata yapması kolay konular içeriyor.

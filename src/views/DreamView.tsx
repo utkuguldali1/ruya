@@ -1,12 +1,15 @@
+import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, deleteDream, displayTitle } from '../lib/db'
 import { formatLong, startOfWeek } from '../lib/dates'
 import { go } from '../lib/router'
 import TopBar from '../components/TopBar'
+import ConfirmSheet from '../components/ConfirmSheet'
 
 export default function DreamView({ id }: { id: string }) {
   // undefined = yükleniyor, null = bulunamadı
   const dream = useLiveQuery(async () => (await db.dreams.get(id)) ?? null, [id])
+  const [asking, setAsking] = useState(false)
   if (dream === undefined) return null
   if (dream === null) {
     return (
@@ -19,7 +22,7 @@ export default function DreamView({ id }: { id: string }) {
 
   const weekPath = `hafta/${startOfWeek(dream.date)}`
   const remove = async () => {
-    if (!confirm('Bu rüya silinsin mi? Geri alınamaz.')) return
+    setAsking(false)
     await deleteDream(id)
     go(weekPath, true)
   }
@@ -49,7 +52,15 @@ export default function DreamView({ id }: { id: string }) {
           ))}
         </div>
       )}
-      <button className="danger-link" onClick={remove}>Rüyayı sil</button>
+      <button className="danger-link" onClick={() => setAsking(true)}>Rüyayı sil</button>
+      <ConfirmSheet
+        open={asking}
+        title="Bu rüya silinsin mi?"
+        text="Silinen rüya geri getirilemez."
+        confirmLabel="Sil"
+        onConfirm={remove}
+        onCancel={() => setAsking(false)}
+      />
     </article>
   )
 }
