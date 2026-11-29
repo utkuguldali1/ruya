@@ -34,7 +34,7 @@ Her aşama sonunda: build + test, commit, push. "Model" sütunu o aşama için �
 | 2 | Kayıt + veri: IndexedDB şeması, ana ekran, sesle/yazarak kayıt, taslak, rüya detay, düzenle/sil | Sonnet | ✓ bitti |
 | 3 | Haftalık takvim: pazartesi başlayan hafta, önceki/sonraki hafta, ana ekranda haftalık şerit | Sonnet | ✓ bitti |
 | 4 | Yedekleme: JSON dışa aktar (iPhone paylaşım menüsü), içe aktar (çoğaltmadan birleştirir) | Sonnet | ✓ bitti |
-| 5 | Yayın + ilk iPhone testi: GitHub Pages (`npm run deploy`, gh-pages dalı), Ana Ekrana Ekle, dikte/klavye/çentik kontrolü | Sonnet | yayın hazır, repo public olunca açılacak |
+| 5 | Yayın + ilk iPhone testi: GitHub Pages (`npm run deploy`, gh-pages dalı), Ana Ekrana Ekle, dikte/klavye/çentik kontrolü | Sonnet | ✓ yayında: https://utkuguldali1.github.io/ruya/ (iPhone testi Utku’da) |
 | 6 | Rüya işaretleri: etiket listesi ve sayıları, etikete göre rüyalar, arama | Sonnet | ✓ bitti |
 | 7 | Atmosfer cilası: SVG ile üretilen bulut denizi (şafak / ay ışığı), bulutların üstünde ışık sızan uzak kapı, inci küre, uygulama içi onay kutusu | **Opus** | ✓ bitti |
 | 8 | Bildirimler: uygulama içi gerçeklik testi ekranı (#/test, günlük 6 hedef) ve Ayarlar’da iPhone Kestirmeler otomasyonu rehberi (sunucusuz). Web push (Cloudflare Worker) isteğe bağlı sonraki adım | **Opus** | 8a ✓ bitti, web push kararı bekliyor |
