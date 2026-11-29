@@ -42,6 +42,9 @@ export default function Home() {
           <h1 className="home-greeting">{greeting(new Date().getHours())}</h1>
         </div>
         <div className="home-actions">
+        <button className="icon-btn" onClick={() => go('test')} aria-label="Gerçeklik testi">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z" /><circle cx="12" cy="12" r="2.8" /></svg>
+        </button>
         <button className="icon-btn" onClick={() => go('isaretler')} aria-label="Rüya işaretleri ve arama">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>
         </button>

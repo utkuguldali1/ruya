@@ -1,5 +1,5 @@
 // Çok basit yönlendirme: adres çubuğundaki # sonrası hangi ekranda olduğumuzu söyler.
-// Örnekler: #/  #/yaz  #/ses  #/duzenle/<id>  #/hafta/2026-11-23  #/ruya/<id>  #/isaretler[/<etiket>]  #/ayarlar
+// Örnekler: #/  #/yaz  #/ses  #/duzenle/<id>  #/hafta/2026-11-23  #/ruya/<id>  #/isaretler[/<etiket>]  #/test  #/ayarlar
 import { useEffect, useState } from 'react'
 
 export type Route =
@@ -9,6 +9,7 @@ export type Route =
   | { name: 'dream'; id: string }
   | { name: 'settings' }
   | { name: 'signs'; tag?: string }
+  | { name: 'reality' }
 
 export function parseHash(hash: string): Route {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent)
@@ -23,6 +24,8 @@ export function parseHash(hash: string): Route {
       return { name: 'week', anchor: parts[1] }
     case 'ruya':
       return parts[1] ? { name: 'dream', id: parts[1] } : { name: 'home' }
+    case 'test':
+      return { name: 'reality' }
     case 'isaretler':
       return { name: 'signs', tag: parts[1] }
     case 'ayarlar':

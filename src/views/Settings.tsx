@@ -4,6 +4,7 @@ import { db } from '../lib/db'
 import { backupFileName, exportBackup, importBackup, parseBackup } from '../lib/backup'
 import { go } from '../lib/router'
 import TopBar from '../components/TopBar'
+import Reminders from '../components/Reminders'
 
 export default function Settings() {
   const count = useLiveQuery(() => db.dreams.count(), [])
@@ -69,6 +70,8 @@ export default function Settings() {
         </div>
         {msg && <p className={msg.ok ? 'ok-text' : 'error-text'}>{msg.text}</p>}
       </section>
+
+      <Reminders />
 
       <section className="card">
         <h2>İpucu</h2>

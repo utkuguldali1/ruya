@@ -37,7 +37,7 @@ Her aşama sonunda: build + test, commit, push. "Model" sütunu o aşama için �
 | 5 | Yayın + ilk iPhone testi: GitHub Pages (`npm run deploy`, gh-pages dalı), Ana Ekrana Ekle, dikte/klavye/çentik kontrolü | Sonnet | yayın hazır, repo public olunca açılacak |
 | 6 | Rüya işaretleri: etiket listesi ve sayıları, etikete göre rüyalar, arama | Sonnet | ✓ bitti |
 | 7 | Atmosfer cilası: SVG ile üretilen bulut denizi (şafak / ay ışığı), bulutların üstünde ışık sızan uzak kapı, inci küre, uygulama içi onay kutusu | **Opus** | ✓ bitti |
-| 8 | Bildirimler: günde 6 gerçeklik testi + sabah hatırlatma. iOS web push (ücretsiz Cloudflare Worker) ile iOS Kısayollar karşılaştırması, iPhone'da deneme | **Opus** | bekliyor |
+| 8 | Bildirimler: uygulama içi gerçeklik testi ekranı (#/test, günlük 6 hedef) ve Ayarlar’da iPhone Kestirmeler otomasyonu rehberi (sunucusuz). Web push (Cloudflare Worker) isteğe bağlı sonraki adım | **Opus** | 8a ✓ bitti, web push kararı bekliyor |
 
 Neden Opus: 7. aşama tamamen zevk ve ince görsel karar işi; 8. aşama iOS'un PWA bildirim kısıtları, servis çalışanı ve sunucu tarafı (push) gibi hata yapması kolay konular içeriyor.
 
