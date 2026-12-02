@@ -80,6 +80,8 @@ export default function Settings() {
           verilerin daha güvende olur.
         </p>
       </section>
+
+      <p className="version">Sürüm {__APP_VERSION__}</p>
     </div>
   )
 }

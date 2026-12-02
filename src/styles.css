@@ -81,8 +81,9 @@
 }
 
 /* Arka plan rengi sadece html'de: body'ye verilirse gökyüzü sahnesinin üstünü örter. */
+/* Kabuğun dışında kalabilecek her şerit de gökyüzü gibi görünsün (üstte gök, altta bulut rengi) */
 html {
-  background: var(--sky-top);
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--cloud-base-c) 100%) fixed;
 }
 /* Uygulama kabuğu: sayfa hiç kaymaz ve esnemez; ekranı her telefonda tam ve sabit doldurur.
    Kaydırma sadece ekranın kendi içinde olur (.screen). Böylece alt kenar oynamaz. */
@@ -227,6 +228,16 @@ textarea {
 #root {
   position: fixed;
   inset: 0;
+}
+/* Ana ekrana eklenmiş uygulamada (tam ekran) bazı iOS sürümleri sabit kutuyu alttaki
+   ev çubuğu kadar kısa bırakır. Burada yüksekliği ekranın tam boyuna (lvh) zorluyoruz. */
+@media (display-mode: standalone) {
+  #root,
+  .sky {
+    bottom: auto;
+    height: 100lvh;
+    min-height: 100%;
+  }
 }
 .screen {
   position: absolute;
@@ -862,3 +873,5 @@ textarea {
 .hint-after { margin: 10px 0 6px !important; font-size: 13px !important; }
 .reminder-list li { grid-template-columns: 48px 1fr; }
 .reminder-text strong { color: var(--ink); font-weight: 600; }
+
+.version { text-align: center; font-size: 12px; color: var(--ink-faint); margin: 8px 0 0; }

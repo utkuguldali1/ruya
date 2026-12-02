@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { buildIcs } from './src/lib/ics'
+import { execSync } from 'node:child_process'
 
 // base: GitHub Pages'te uygulama /ruya/ altında yayınlanır.
 // Yerelde ve başka hostlarda "/" kullanılır. (BASE_PATH ortam değişkeniyle ayarlanır.)
@@ -26,8 +27,19 @@ function remindersIcs(): Plugin {
   }
 }
 
+// Ayarlar ekranında görünen sürüm: tarih + son commit. Telefonun yeni sürümü alıp almadığını anlamak için.
+const version = (() => {
+  const d = new Date().toISOString().slice(0, 10)
+  try {
+    return d + ' · ' + execSync('git rev-parse --short HEAD').toString().trim()
+  } catch {
+    return d
+  }
+})()
+
 export default defineConfig({
   base,
+  define: { __APP_VERSION__: JSON.stringify(version) },
   plugins: [
     react(),
     remindersIcs(),
