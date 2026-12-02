@@ -1,7 +1,8 @@
 import { useRef, useState, type ChangeEvent } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../lib/db'
-import { backupFileName, exportBackup, importBackup, parseBackup } from '../lib/backup'
+import { importBackup, parseBackup } from '../lib/backup'
+import { lastBackupAt, lastBackupText, saveBackup } from '../lib/saveBackup'
 import { go } from '../lib/router'
 import TopBar from '../components/TopBar'
 import Reminders from '../components/Reminders'
@@ -12,27 +13,9 @@ export default function Settings() {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
 
   const doExport = async () => {
-    const data = await exportBackup()
-    const name = backupFileName()
-    const file = new File([JSON.stringify(data, null, 2)], name, { type: 'application/json' })
-    // iPhone'da paylaşım menüsü açılır: "Dosyalar'a Kaydet" ya da kendine gönder.
-    if (navigator.canShare?.({ files: [file] })) {
-      try {
-        await navigator.share({ files: [file], title: 'Rüya yedeği' })
-        setMsg({ ok: true, text: 'Yedek paylaşıldı.' })
-        return
-      } catch (e) {
-        if ((e as DOMException).name === 'AbortError') return
-      }
-    }
-    // Diğer tarayıcılar: dosyayı indir.
-    const url = URL.createObjectURL(file)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = name
-    a.click()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
-    setMsg({ ok: true, text: 'Yedek indirildi.' })
+    const r = await saveBackup()
+    if (r === 'shared') setMsg({ ok: true, text: 'Yedek kaydedildi.' })
+    if (r === 'downloaded') setMsg({ ok: true, text: 'Yedek indirildi.' })
   }
 
   const onFile = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -55,11 +38,12 @@ export default function Settings() {
       <section className="card">
         <h2>Yedek</h2>
         <p className="muted">
-          Rüyaların sadece bu telefonda duruyor. Ara sıra yedek al; telefon değişirse ya da uygulama silinirse
-          yedekten geri yükleyebilirsin.{' '}
+          Rüyaların sadece bu uygulamada duruyor. <strong>Ana ekrandaki simgeyi silersen rüyalar da silinir.</strong>{' '}
+          Haftada bir yedek al ve paylaşım menüsünden <strong>Dosyalar’a Kaydet → iCloud Drive</strong>’ı seç;
+          telefon değişse bile yedekten geri yükleyebilirsin.{' '}
           {count !== undefined && (
             <>
-              Şu an <strong>{count}</strong> rüya kayıtlı.
+              Şu an <strong>{count}</strong> rüya kayıtlı. {lastBackupText(lastBackupAt())}
             </>
           )}
         </p>

@@ -4,6 +4,7 @@ import { dayShort, fromKey, todayKey, weekDays } from '../lib/dates'
 import { go } from '../lib/router'
 import { primeKeyboard } from '../lib/keyboard'
 import { speechSupported } from '../lib/speech'
+import BackupNudge from '../components/BackupNudge'
 
 function greeting(h: number) {
   if (h < 5) return 'İyi geceler'
@@ -61,6 +62,8 @@ export default function Home() {
         </button>
         <button className="link-btn" onClick={write}>Yaz</button>
       </section>
+
+      {total ? <BackupNudge dreamCount={total} /> : null}
 
       <button className="week-strip" onClick={() => go('hafta')} aria-label="Haftalık takvimi aç">
         <div className="week-strip-head">

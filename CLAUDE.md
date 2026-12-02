@@ -34,7 +34,7 @@ Kişisel rüya kayıt ve lucid rüya eğitimi uygulaması. Tek kullanıcı (ben)
 - `npm run deploy` — test + derleme, sonucu `gh-pages` dalına ekler (GitHub Pages: https://utkuguldali1.github.io/ruya/)
 
 ## Mimari
-- `src/lib/db.ts` Dexie şeması ve kayıt işlemleri; `dates.ts` hafta/tarih (pazartesi başlar, "YYYY-MM-DD" metin); `backup.ts` JSON yedek; `router.ts` basit # yönlendirme; `signs.ts` rüya işaretleri ve arama; `reality.ts` gerçeklik testleri ve günlük sayaç; `ics.ts` hatırlatma takvimi (derlemede `hatirlatmalar.ics` olarak üretilir, iPhone Takvim bildirimleri); `speech.ts` Web Speech API; `draft.ts` taslak (localStorage); `keyboard.ts` iOS klavye açma hilesi.
+- `src/lib/db.ts` Dexie şeması ve kayıt işlemleri; `dates.ts` hafta/tarih (pazartesi başlar, "YYYY-MM-DD" metin); `backup.ts` JSON yedek; `saveBackup.ts` yedeği paylaşım menüsüyle kaydetme ve haftalık yedek hatırlatması; `router.ts` basit # yönlendirme; `signs.ts` rüya işaretleri ve arama; `reality.ts` gerçeklik testleri ve günlük sayaç; `ics.ts` hatırlatma takvimi (derlemede `hatirlatmalar.ics` olarak üretilir, iPhone Takvim bildirimleri); `speech.ts` Web Speech API; `draft.ts` taslak (localStorage); `keyboard.ts` iOS klavye açma hilesi.
 - `src/views/` ekranlar (Home, Write, Week, DreamView, Signs, Reality, Settings); `src/components/` ortak parçalar; tüm stil `src/styles.css` (CSS değişkenleri, açık/koyu tema).
 - GitHub Pages için derleme `BASE_PATH=/ruya/` ile yapılır.
 - Yerleşim: `#root` ekrana sabit (position: fixed), sayfa kaymaz; kaydırma sadece `.screen` içinde. Ana ekran kaydırılmaz.

@@ -895,3 +895,22 @@ textarea {
 .reminder-text strong { color: var(--ink); font-weight: 600; }
 
 .version { text-align: center; font-size: 12px; color: var(--ink-faint); margin: 8px 0 0; }
+
+/* ---------- Ana ekrandaki yedek hatırlatması ---------- */
+.backup-nudge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 10px 12px 10px 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  font-size: 13px;
+  color: var(--ink-soft);
+  animation: fade 0.5s ease both;
+}
+.pill-btn.small-pill { flex: none; padding: 7px 14px; font-size: 13px; }
