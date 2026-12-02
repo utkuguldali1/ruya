@@ -37,7 +37,7 @@ Her aşama sonunda: build + test, commit, push. "Model" sütunu o aşama için �
 | 5 | Yayın + ilk iPhone testi: GitHub Pages (`npm run deploy`, gh-pages dalı), Ana Ekrana Ekle, dikte/klavye/çentik kontrolü | Sonnet | ✓ yayında: https://utkuguldali1.github.io/ruya/ (iPhone testi Utku’da) |
 | 6 | Rüya işaretleri: etiket listesi ve sayıları, etikete göre rüyalar, arama | Sonnet | ✓ bitti |
 | 7 | Atmosfer cilası: SVG ile üretilen bulut denizi (şafak / ay ışığı), bulutların üstünde ışık sızan uzak kapı, inci küre, uygulama içi onay kutusu | **Opus** | ✓ bitti |
-| 8 | Bildirimler: uygulama içi gerçeklik testi ekranı (#/test, günlük 6 hedef) ve Ayarlar’da iPhone Kestirmeler otomasyonu rehberi (sunucusuz). Web push (Cloudflare Worker) isteğe bağlı sonraki adım | **Opus** | 8a ✓ bitti, web push kararı bekliyor |
+| 8 | Bildirimler: gerçeklik testi ekranı (#/test) ve iPhone Takvim ile yerel hatırlatmalar (tek dokunuşla `hatirlatmalar.ics`, her gün tekrar eden uyarılı etkinlikler; sunucu ve üçüncü parti yok) | **Opus** | ✓ bitti (iPhone denemesi Utku’da) |
 
 Neden Opus: 7. aşama tamamen zevk ve ince görsel karar işi; 8. aşama iOS'un PWA bildirim kısıtları, servis çalışanı ve sunucu tarafı (push) gibi hata yapması kolay konular içeriyor.
 
@@ -48,6 +48,6 @@ GitHub Pages ücretsiz planda sadece **public** repolarda çalışır. Seçenekl
 
 ## Açık konular
 - Yayın: karar verildi (2026-11-29): repo public, GitHub Pages, gh-pages dalından.
-- Bildirim yöntemi: web push mu Kısayollar mı (aşama 8'de denenip karar verilecek).
+- Bildirim yöntemi: karar verildi (2026-12-02): iPhone Takvim ile yerel hatırlatma. iOS web uygulamalarına yerel saatli bildirim izni vermiyor; web push gönderici sunucu gerektirir, Utku üçüncü parti istemedi.
 - Uygulama adı: şimdilik "Rüya Günlüğü".
 - Görsel üretimi: ileride değerlendirilecek.
