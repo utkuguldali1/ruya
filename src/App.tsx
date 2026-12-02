@@ -38,6 +38,7 @@ export default function App() {
 
   return (
     <>
+      <div className="edge-bottom" aria-hidden="true" />
       <Sky door={route.name === 'home'} />
       <main className="screen" key={route.name}>
         {screen}

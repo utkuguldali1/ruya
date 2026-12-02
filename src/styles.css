@@ -12,6 +12,8 @@
   --sun-y: 58%;
   --stars: 0;
   --cloud-base-c: #f6f0f6;
+  /* Ekranın en alt kenarındaki renk (bulut denizi). iPhone alt şeridi bu renge boyar. */
+  --edge-bottom: #eee6ee;
   --cloud-light-c: #fff4ea;
   --cloud-far-light-c: #f7e6e2;
   --far-opacity: 0.75;
@@ -52,6 +54,7 @@
     --sun-y: 22%;
     --stars: 0.85;
     --cloud-base-c: #8d92c4;
+    --edge-bottom: #4a4e80;
     --cloud-light-c: #dfe4fb;
     --cloud-far-light-c: #b4b9e0;
     --far-opacity: 0.55;
@@ -83,7 +86,12 @@
 /* Arka plan rengi sadece html'de: body'ye verilirse gökyüzü sahnesinin üstünü örter. */
 /* Kabuğun dışında kalabilecek her şerit de gökyüzü gibi görünsün (üstte gök, altta bulut rengi) */
 html {
-  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--cloud-base-c) 100%) fixed;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--edge-bottom) 100%) fixed;
+  background-color: var(--edge-bottom);
+}
+/* Düz arka plan rengi: iOS, ekranın alt kenarındaki şeridi sayfanın bu rengine boyar (yoksa siyah kalır). */
+body {
+  background-color: var(--edge-bottom);
 }
 /* Uygulama kabuğu: sayfa hiç kaymaz ve esnemez; ekranı her telefonda tam ve sabit doldurur.
    Kaydırma sadece ekranın kendi içinde olur (.screen). Böylece alt kenar oynamaz. */
@@ -134,6 +142,7 @@ textarea {
   z-index: -1;
   overflow: hidden;
   background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-low) 78%);
+  background-color: var(--edge-bottom);
 }
 /* Güneş (açık) ya da ay (koyu) ışığı */
 .sky-light {
@@ -229,15 +238,26 @@ textarea {
   position: fixed;
   inset: 0;
 }
-/* Ana ekrana eklenmiş uygulamada (tam ekran) bazı iOS sürümleri sabit kutuyu alttaki
-   ev çubuğu kadar kısa bırakır. Burada yüksekliği ekranın tam boyuna (lvh) zorluyoruz. */
-@media (display-mode: standalone) {
-  #root,
-  .sky {
-    bottom: auto;
-    height: 100lvh;
-    min-height: 100%;
-  }
+/* Ana ekrana eklenmiş uygulamada bazı iOS sürümleri sayfayı alttaki ev çubuğu kadar kısa bırakır.
+   main.tsx ekranın gerçek yüksekliğini --app-h olarak verir; gökyüzü o boyda çizilir ve alttaki
+   boşluğu da kaplar. İçerik (düğmeler, kartlar) görünür alanda kalır. */
+.standalone body,
+.standalone .sky {
+  height: var(--app-h, 100lvh);
+}
+.standalone .sky {
+  bottom: auto;
+}
+/* Alt kenara değen düz renkli ince şerit: iOS alt bölgeyi buna bakarak boyar. */
+.edge-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: max(2px, env(safe-area-inset-bottom));
+  background-color: var(--edge-bottom);
+  z-index: -1;
+  pointer-events: none;
 }
 .screen {
   position: absolute;
